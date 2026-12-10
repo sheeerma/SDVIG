@@ -1,0 +1,23 @@
+{% extends "articles/base.html" %}
+{% block body %}
+<div class="bar intro"><h1>Статьи<sup>{{ articles|length }}</sup></h1>
+<form class="search" role="search">
+<input type="search" name="q" value="{{ q }}" placeholder="Поиск по статьям" aria-label="Поиск по статьям">
+<button>Найти</button></form></div>
+{% if q %}<p>По запросу «{{ q }}» · <a href="{% url 'articles:list' %}">Сбросить</a></p>{% endif %}
+<div class="grid">
+{% for article in articles %}
+<article class="post">
+<a href="{% url 'articles:detail' article.pk %}" aria-label="Читать статью «{{ article.title }}»" class="art cover{{ article.pk|divisibleby:3|yesno:'0,1' }} {% if not article.pk|divisibleby:3 and article.pk|divisibleby:2 %}violet{% endif %}"><i></i></a>
+<div class="body">
+<small>№ {{ article.pk|stringformat:"03d" }} &nbsp; / &nbsp; {{ article.created_at|date:"d.m.Y" }}</small>
+<h2><a href="{% url 'articles:detail' article.pk %}">{{ article.title }}</a></h2>
+<p>{{ article.content|truncatechars:125 }}</p>
+<div class="links"><a href="{% url 'articles:detail' article.pk %}">Читать ↗</a>
+<a class="edit" href="{% url 'articles:edit' article.pk %}">Редактировать</a></div>
+</div></article>
+{% empty %}
+<p>{% if q %}Ничего не найдено. Попробуйте другое слово.{% else %}Здесь пока нет статей. <a href="{% url 'articles:create' %}">Напишите первую</a>.{% endif %}</p>
+{% endfor %}
+</div>
+{% endblock %}

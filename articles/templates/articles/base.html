@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Статьи{% endblock %} · Сдвиг</title>
+<link rel="stylesheet" href="{% static 'articles/press.css' %}">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="{% url 'articles:list' %}"><i aria-hidden="true"></i>СДВИГ</a>
+<span class="tag">Независимый журнал</span>
+<a class="button" href="{% url 'articles:create' %}">＋ Новая статья</a>
+</div></header>
+<main class="wrap">
+{% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+<footer class="wrap bar"><span>СДВИГ / Редакция</span><a href="{% url 'articles:collection' %}">JSON API ↗</a></footer>
+</body></html>

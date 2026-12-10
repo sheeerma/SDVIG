@@ -1,0 +1,16 @@
+{% extends "articles/base.html" %}
+{% block title %}{% if article %}Редактирование{% else %}Новая статья{% endif %}{% endblock %}
+{% block body %}
+<div class="page">
+<a href="{% url 'articles:list' %}">← Все статьи</a>
+<h1>{% if article %}Редактирование{% else %}Новая статья{% endif %}</h1>
+<form method="post" class="editor">
+{% csrf_token %}
+{{ form.as_p }}
+<div class="links">
+<button class="button">{% if article %}Сохранить изменения{% else %}Опубликовать{% endif %}</button>
+<a class="edit" href="{% if article %}{% url 'articles:detail' article.pk %}{% else %}{% url 'articles:list' %}{% endif %}">Отмена</a>
+</div>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "articles/base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block body %}
+<div class="page">
+<div class="bar"><a href="{% url 'articles:list' %}">← Все статьи</a>
+<a class="edit" href="{% url 'articles:edit' article.pk %}">Редактировать</a></div>
+<h1>{{ article.title }}</h1>
+<small>Опубликовано {{ article.created_at|date:"d.m.Y в H:i" }} · Обновлено {{ article.updated_at|date:"d.m.Y в H:i" }}</small>
+<div class="prose">{{ article.content|linebreaks }}</div>
+</div>
+{% endblock %}
